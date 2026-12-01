@@ -27,30 +27,6 @@ a:hover {
         color: black;
     }
 
-.activity-edit-button-first {
-    border-top-left-radius: 24px;
-    border-bottom-left-radius: 24px;
-}
-
-.activity-edit-button-mid {
-    margin: -6px;
-}
-
-.activity-edit-button-last {
-    border-top-right-radius: 24px;
-    border-bottom-right-radius: 24px;
-    
-}
-.activity-edit-button {
-    background-color: #292929;
-    height: 48px;
-    width: 30.8vw;
-    border: none;
-    margin: -5px;
-    padding: 0;
-    transition: 1s;
-}
-
 .shouldtimes-body {
     background-color: #121212;
     margin-top: 5px;
@@ -83,30 +59,6 @@ a:hover {
 
 .shouldtime-info {
     margin: 5px;
-}
-
-@media (min-width: 641px) {
-    .activity-edit-button {
-            width: calc(100% / 3 + 5px);
-        }
-    }
-
-    .activity-edit-button:hover {
-    background-color: #191919;
-}
-
-.activity-edit-buttons {
-    display: flex;
-    flex-wrap: nowrap;
-    flex-direction: row;
-    gap: 0;
-    padding: 0;
-    margin-top: 10px;
-    margin-left: 5px;
-}
-
-.activity-select-list {
-    width: 100%;
 }
 
 .content {
@@ -143,41 +95,6 @@ h1:focus {
     border-color: #929292;
 }
 
-.activity-page-body {
-    width: 90%;
-}
-
-.activity-select-list {
-    scrollbar-width: none;
-    border-radius: 20px;
-    background-color: #292929;
-    color: white;
-    padding-top: 5px;
-    padding-left: 10px;
-    padding-right: 10px;
-    height: 36vh;
-}
-
-.activity-edit-textfield-description {
-    width: 100%;
-    border-radius: 15px;
-    padding-left: 10px;
-    height: 100px;
-    margin-top: 5px;
-}
-
-.activity-edit-textfield-title {
-    width: 100%;
-    border-radius: 15px;
-    padding-left: 10px;
-}
-
-.activity-edit-title {
-    font-size: 18px;
-    font-weight: bold;
-    margin-top: 1vh;
-    margin-bottom: 0.5vh;
-}
     /* Custom */
     /*  */
     body {
@@ -1652,4 +1569,92 @@ input:focus {
 
     .confirm-button-with-irrevocable-consequences:active {
         transform: scale(0.95);
-    }f
+    }
+
+/* Manage Activities Page */
+.activities-page {
+    width: 100%;
+    max-width: 1120px;
+    margin: 0 auto;
+    padding: 24px 16px;
+}
+
+.activities-title {
+    margin: 0 0 24px;
+    font-size: 24px;
+    font-weight: bold;
+}
+
+.activities-columns {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 28px;
+}
+
+.activities-column {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+}
+
+.activities-column-title {
+    margin: 0 0 12px 6px;
+    font-size: 18px;
+    font-weight: bold;
+}
+
+.activities-card {
+    flex: 1;
+    min-height: 60vh;
+    max-height: 80vh;
+    overflow-y: auto;
+    scrollbar-width: none;
+    padding: 20px 16px;
+    border-radius: 24px;
+    background-color: #282828;
+}
+
+.activities-empty {
+    margin: 8px;
+    color: #a1a1aa;
+}
+
+.activities-list {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.activities-item {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    min-height: 50px;
+    margin-bottom: 2px;
+    padding: 4px 10px;
+    border: 1px solid transparent;
+    border-radius: 12px;
+    cursor: pointer;
+}
+
+    .activities-item:hover {
+        background-color: #313131;
+    }
+
+    .activities-item.selected {
+        border-color: #5c4870;
+        background-color: #3d3545;
+    }
+
+.activities-text {
+    flex: 1;
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+}
+
+@media (max-width: 800px) {
+    .activities-columns {
+        grid-template-columns: minmax(0, 1fr);
+    }
+}
