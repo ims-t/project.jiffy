@@ -1619,6 +1619,26 @@ input:focus {
     color: #a1a1aa;
 }
 
+.activities-group + .activities-group {
+    margin-top: 16px;
+    padding-top: 16px;
+    border-top: 1px solid #353535;
+}
+
+.activities-group-title {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin: 0 8px 8px;
+    font-size: 12px;
+    letter-spacing: 0.06em;
+    color: #a1a1aa;
+}
+
+    .activities-group-title svg {
+        color: #bb86fc;
+    }
+
 .activities-list {
     margin: 0;
     padding: 0;
@@ -1651,6 +1671,35 @@ input:focus {
     overflow: hidden;
     white-space: nowrap;
     text-overflow: ellipsis;
+}
+
+.activities-button {
+    display: inline-flex;
+    flex-shrink: 0;
+    align-items: center;
+    justify-content: center;
+    width: 36px;
+    height: 36px;
+    padding: 0;
+    border: none;
+    border-radius: 8px;
+    background-color: transparent;
+    color: #a1a1aa;
+    cursor: pointer;
+}
+
+    .activities-button:hover {
+        background-color: rgba(255, 255, 255, 0.06);
+        color: #ffffff;
+    }
+
+    .activities-button:focus-visible {
+        outline: 2px solid #bb86fc;
+    }
+
+.activities-star.active,
+.activities-star.active:hover {
+    color: #bb86fc;
 }
 
 @media (max-width: 800px) {
