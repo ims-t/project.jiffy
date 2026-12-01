@@ -1673,6 +1673,21 @@ input:focus {
     text-overflow: ellipsis;
 }
 
+.activities-input {
+    flex: 1;
+    min-width: 0;
+    padding: 6px 10px;
+    border: 1px solid #5c4870;
+    border-radius: 8px;
+    background-color: #191919;
+    resize: vertical;
+}
+
+    .activities-input:focus {
+        outline: none;
+        border-color: #bb86fc;
+    }
+
 .activities-button {
     display: inline-flex;
     flex-shrink: 0;
@@ -1706,4 +1721,12 @@ input:focus {
     .activities-columns {
         grid-template-columns: minmax(0, 1fr);
     }
+}
+
+.activities-button:disabled,
+.activities-button:disabled:hover {
+    opacity: 0.35;
+    cursor: default;
+    background-color: transparent;
+    color: #a1a1aa;
 }
