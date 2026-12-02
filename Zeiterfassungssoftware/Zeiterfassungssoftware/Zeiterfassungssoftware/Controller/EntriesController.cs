@@ -218,10 +218,12 @@ namespace Zeiterfassungssoftware.Services
 
             await _context.SaveChangesAsync();
 
-            string Username = User.IsInRole("Administrator") ? User.Identity.Name.Split("@")[0] : string.Empty;
+            var EntryDto = EntryMapper.ToDTO(Entry);
+            if (User.IsInRole("Administrator"))
+                EntryDto.Username = (await _context.Users.FindAsync(Entry.UserId))?.Email?.Split('@')[0] ?? "Unknown";
 
-            return Ok(EntryMapper.ToDTO(Entry));
+            return Ok(EntryDto);
         }
-
     }
+
 }
