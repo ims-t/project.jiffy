@@ -12,6 +12,11 @@ public partial class Entry
 
     public Guid? RequiredTimeId { get; set; }
     public virtual RequiredTime RequiredTime { get; set; } = null!;
+    public string Justification { get; set; } = string.Empty;
+    public DateTime? EditedAt { get; set; }
+    public string? EditedBy { get; set; }
+    public Guid? ShouldTimeId { get; set; }
+    public virtual ShouldTime ShouldTime { get; set; } = null!;
     public string UserId { get; set; } = null!;
     public virtual ApplicationUser User { get; set; } = null!;
 
