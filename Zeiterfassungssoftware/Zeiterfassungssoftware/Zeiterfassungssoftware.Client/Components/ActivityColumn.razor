@@ -1,0 +1,76 @@
+﻿@inject IActivityProvider ActivitySource
+
+<section class="activities-column">
+    <h2 class="activities-column-title">@Title</h2>
+
+    <div class="activities-card">
+        @if (!GetEntries().Any())
+        {
+            <p class="activities-empty">No @Title yet.</p>
+        }
+
+        @foreach (var isFavorite in new[] { true, false })
+        {
+            var entries = GetEntries().Where(e => e.Favorite == isFavorite).ToList();
+
+            if (entries.Count > 0)
+            {
+                <div class="activities-group" @key="isFavorite">
+                    <h3 class="activities-group-title">
+                        @if (isFavorite)
+                        {
+                            <span class="filled-star-icon"></span>
+                        }
+                        @(isFavorite ? "FAVORITES" : "OTHERS")
+                    </h3>
+
+                    <ul class="activities-list">
+                        @foreach (var entry in entries)
+                        {
+                            var key = entry.Key;
+                            var isEditing = EditingKey == key;
+
+                            <li @key="key" class="activities-item @(SelectedKey == key ? "selected" : "")" @onclick="@(() => SelectedKey = key)">
+                                <button type="button" class="activities-button activities-star @(entry.Favorite ? "active" : "")" title="Favorite" @onclick="@(() => Favorize(entry))">
+                                    @if (!entry.Favorite)
+                                    {
+                                        <span class="empty-star-icon"></span>
+                                    }
+                                    else
+                                    {
+                                        <span class="filled-star-icon"></span>
+                                    }
+                                </button>
+
+                                @if (isEditing)
+                                {
+                                    <TextField Multiline="@(!UseTitles)" @bind-Value="EditingValue" Class="activities-input" PlaceHolder="@(UseTitles ? "Title..." : "Description...")" />
+                                }
+                                else
+                                {
+                                    <span class="activities-text" title="@entry.Value">@entry.Value</span>
+                                }
+
+                                <button type="button" class="activities-button" title="@(isEditing ? "Save" : "Edit")" disabled="@(EditingKey is not null && !isEditing)" @onclick="@(() => Edit(entry))">
+                                    @if (!isEditing)
+                                    {
+                                        <span class="pencil-icon"></span>
+                                    }
+                                    else
+                                    {
+                                        <span class="check-icon"></span>
+                                    }
+                                </button>
+
+                                <button type="button" class="activities-button" title="Delete" disabled="@isEditing" @onclick="@(() => Delete(entry))">
+                                    <span class="trash-icon"></span>
+                                </button>
+
+                            </li>
+                        }
+                    </ul>
+                </div>
+            }
+        }
+    </div>
+</section>
