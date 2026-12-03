@@ -1576,6 +1576,7 @@ input:focus {
     font-size: 20px;
     font-weight: 600;
     color: #f9fafb;
+    text-align: center
 }
 
 /* Subtitle */
@@ -1651,4 +1652,4 @@ input:focus {
 
     .confirm-button-with-irrevocable-consequences:active {
         transform: scale(0.95);
-    }f
+    }

@@ -191,10 +191,25 @@ namespace Zeiterfassungssoftware.Services
             if (string.IsNullOrEmpty(UserId))
                 return Unauthorized();
 
-            Entry? Entry = await _context.Entries.FirstOrDefaultAsync(e => (e.Id == id) && ((e.UserId == UserId) || (User.IsInRole("Administrator"))));
+            Entry? Entry = await _context.Entries.Include(e => e.ShouldTime).FirstOrDefaultAsync(e => (e.Id == id) && ((e.UserId == UserId) || (User.IsInRole("Administrator"))));
 
             if (Entry is null)
                 return NotFound();
+
+            bool changed = Entry.Start != entryDto.Start
+            || Entry.End != entryDto.End
+            || Entry.Title != entryDto.Title
+            || Entry.Description != entryDto.Description;
+
+            if (Entry.End is not null && changed)
+            {
+                if (string.IsNullOrWhiteSpace(entryDto.Justification))
+                    return BadRequest("Begründung wird benötigt.");
+
+                Entry.Justification = entryDto.Justification;
+                Entry.EditedAt = DateTime.Now;
+                Entry.EditedBy = User.Identity.Name.Split('@')[0];
+            }
 
             Entry.Start = entryDto.Start;
             Entry.End = entryDto.End;
