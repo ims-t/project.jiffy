@@ -9,6 +9,9 @@ public partial class Entry
 
     public string Title { get; set; } = null!;
     public string Description { get; set; } = null!;
+
+    public Guid? RequiredTimeId { get; set; }
+    public virtual RequiredTime RequiredTime { get; set; } = null!;
     public string Justification { get; set; } = string.Empty;
     public DateTime? EditedAt { get; set; }
     public string? EditedBy { get; set; }
