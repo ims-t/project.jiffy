@@ -29,13 +29,13 @@
                             <TextField Class="textfield class-name-input" Multiline="false" PlaceHolder="Class name" @bind-Value="SelectedClass.Name" />
                             <br />
                             <p class="edit-category-title">Required times</p>
-                            <div class="requiredTimes-body">
+                            <div class="required-times-body">
                                 @foreach(var RequiredTime in SelectedClass.RequiredTimes)
                                 {
-                                    <div class="requiredTime">
-                                        <button class="remove-requiredTime" @onclick="() => SelectedClass.RequiredTimes.Remove(RequiredTime)" >X</button>
-                                        <div class="requiredTime-info">
-                                            <select class="requiredTime-dayofweek-select" @bind="RequiredTime.DayOfWeek">
+                                    <div class="required-time">
+                                        <button class="remove-required-time" @onclick="() => SelectedClass.RequiredTimes.Remove(RequiredTime)" >X</button>
+                                        <div class="required-time-info">
+                                            <select class="required-time-dayofweek-select" @bind="RequiredTime.DayOfWeek">
                                                 @foreach (var Weekday in Enum.GetValues(typeof(DayOfWeek)))
                                                 {
                                                     <option>@Weekday</option>

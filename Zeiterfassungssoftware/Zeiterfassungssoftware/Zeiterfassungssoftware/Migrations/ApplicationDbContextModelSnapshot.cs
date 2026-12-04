@@ -308,12 +308,11 @@ namespace Zeiterfassungssoftware.Migrations
                     b.Property<DateTime?>("End")
                         .HasColumnType("datetime");
 
-                    b.Property<Guid?>("RequiredTimeId")
                     b.Property<string>("Justification")
                         .IsRequired()
                         .HasColumnType("nvarchar(max)");
 
-                    b.Property<Guid?>("ShouldTimeId")
+                    b.Property<Guid?>("RequiredTimeId")
                         .HasColumnType("uniqueidentifier");
 
                     b.Property<DateTime>("Start")

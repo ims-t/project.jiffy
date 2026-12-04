@@ -9,7 +9,7 @@ namespace Zeiterfassungssoftware.Client.Services
     public class RemoteRequiredTimeProvider : IRequiredTimeProvider
     {
         public bool IsLoaded { get; set; }
-        public List<RequiredTimeDto> _requiredTimes { get; set; }
+        private List<RequiredTimeDto> _requiredTimes { get; set; }
 
         public static readonly JsonSerializerOptions Options = new JsonSerializerOptions()
         {

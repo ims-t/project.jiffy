@@ -19,7 +19,7 @@ namespace Zeiterfassungssoftware.Client.Services
         };
 
         public bool IsLoaded { get; set; }
-        public List<ClassDto> _classes { get; set; } = new();
+        private List<ClassDto> _classes { get; set; } = new();
         
         public RemoteClassProvider()
         {
