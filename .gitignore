@@ -396,3 +396,5 @@ FodyWeavers.xsd
 
 # JetBrains Rider
 *.sln.iml
+/Zeiterfassungssoftware/Zeiterfassungssoftware/Zeiterfassungssoftware/Migrations/20261119142151_AddEditedAtAndJustification.cs
+/Zeiterfassungssoftware/Zeiterfassungssoftware/Zeiterfassungssoftware/Migrations
