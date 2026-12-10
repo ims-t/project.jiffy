@@ -15,9 +15,9 @@
 
         @foreach (var isFavorite in new[] { true, false })
         {
-            var entries = allEntries.Where(e => e.Favorite == isFavorite).ToList();
+            var entries = allEntries.Where(e => e.Favorite == isFavorite);
 
-            if (entries.Count > 0)
+            if (entries.Any())
             {
                 <div class="activities-group" @key="isFavorite">
                     <h3 class="activities-group-title">
