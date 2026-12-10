@@ -8,6 +8,8 @@ namespace Zeiterfassungssoftware.SharedData.Times
         //private const string DURATION_FORMAT = @"h\h\ m\m\i\n\ s\s";
         private const string DATE_FORMAT = "dd MMM yyyy";
 
+        private const string NBSP = "\u00A0";
+
         public Guid Id { get; set; }
         public DateTime Start { get; set; }
         public DateTime? End { get; set; }
@@ -26,21 +28,21 @@ namespace Zeiterfassungssoftware.SharedData.Times
         
         public string GetTimeString()
         {
-            var Hours = Math.Floor(Time.TotalHours);
-            var Minutes = Math.Floor((Time.TotalHours - Hours) * 60);
-            string TimeString = "";
+            return FormatTime(Time);
+        }
 
+        public static string FormatTime(TimeSpan time)
+        {
+            var sign = time < TimeSpan.Zero ? "-" : "";
+            var duration = time.Duration();
 
-            if (Hours > 0)
-                TimeString += $"{Hours}h ";
+            if (duration.Hours != 0)
+                return duration.ToString($"'{sign}'%h'{NBSP}h{NBSP}'%m'{NBSP}min'");
 
-            if (Minutes > 0)
-                TimeString += $"{Minutes}min ";
+            if (duration.Minutes != 0)
+                return duration.ToString($"'{sign}'%m'{NBSP}min'");
 
-            if (Hours == 0 && Minutes == 0)
-                TimeString += $"{Time.Seconds}s";
-
-            return TimeString;
+            return duration.ToString($"'{sign}'%s'{NBSP}s'");
         }
 
         public string GetStartString()
