@@ -4,14 +4,18 @@
     <h2 class="activities-column-title">@Title</h2>
 
     <div class="activities-card">
-        @if (!GetEntries().Any())
+        @{
+            var allEntries = GetEntries();
+        }
+
+        @if (allEntries.Count == 0)
         {
             <p class="activities-empty">No @Title yet.</p>
         }
 
         @foreach (var isFavorite in new[] { true, false })
         {
-            var entries = GetEntries().Where(e => e.Favorite == isFavorite).ToList();
+            var entries = allEntries.Where(e => e.Favorite == isFavorite).ToList();
 
             if (entries.Count > 0)
             {

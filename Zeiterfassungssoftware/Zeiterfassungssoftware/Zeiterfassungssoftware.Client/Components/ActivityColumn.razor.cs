@@ -30,12 +30,18 @@ namespace Zeiterfassungssoftware.Client.Components
 
         private List<Entry> GetEntries()
         {
+            IEnumerable<Entry> entries;
+
             if (UseTitles)
             {
-                return ActivitySource.GetTitles().Select(e => new Entry(e.Id.ToString(), e.Value, e.Favorite, e)).ToList();
+                entries = ActivitySource.GetTitles().Select(e => new Entry(e.Id.ToString(), e.Value, e.Favorite, e));
+            }
+            else
+            {
+                entries = ActivitySource.GetDescriptions().Select(e => new Entry(e.Id.ToString(), e.Value, e.Favorite, e));
             }
 
-            return ActivitySource.GetDescriptions().Select(e => new Entry(e.Id.ToString(), e.Value, e.Favorite, e)).ToList();
+            return entries.OrderByDescending(e => e.Favorite).ThenBy(e => e.Value, StringComparer.CurrentCultureIgnoreCase).ToList();
         }
 
         private void Delete(Entry entry)
