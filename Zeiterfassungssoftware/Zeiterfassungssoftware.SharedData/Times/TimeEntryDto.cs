@@ -34,7 +34,7 @@ namespace Zeiterfassungssoftware.SharedData.Times
             var duration = time.Duration();
 
             if (duration.Hours != 0)
-                return duration.ToString($"'{sign}'%h'{NBSP}h '%m'{NBSP}min'");
+                return duration.ToString($"'{sign}'%h'{NBSP}h{NBSP}'%m'{NBSP}min'");
 
             if (duration.Minutes != 0)
                 return duration.ToString($"'{sign}'%m'{NBSP}min'");
