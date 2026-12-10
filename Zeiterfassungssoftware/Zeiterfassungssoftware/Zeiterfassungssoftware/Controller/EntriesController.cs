@@ -191,14 +191,12 @@ namespace Zeiterfassungssoftware.Services
             if (string.IsNullOrEmpty(UserId))
                 return Unauthorized();
 
-            IQueryable<Entry> Query = _context.Entries.Where(e => e.Id == id);
+            IQueryable<Entry> Query = _context.Entries.Include(e => e.ShouldTime).Include(e => e.User).Where(e => e.Id == id);
 
             if (!User.IsInRole("Administrator"))
             {
                 Query = Query.Where(e => e.UserId == UserId);
             }
-
-            Query = Query.Include(e => e.ShouldTime);
 
             Entry? Entry = await Query.FirstOrDefaultAsync();
 
@@ -227,15 +225,11 @@ namespace Zeiterfassungssoftware.Services
 
             await _context.SaveChangesAsync();
 
-
             var EntryDto = EntryMapper.ToDTO(Entry);
 
             if (User.IsInRole("Administrator"))
             {
-                IQueryable<string?> UsernameQuery = _context.Users.Where(u => u.Id == Entry.UserId).Select(u => u.Email);
-
-                string? Email = await UsernameQuery.FirstOrDefaultAsync();
-                EntryDto.Username = Email?.Split('@')[0] ?? "Unknown";
+                EntryDto.Username = Entry.User?.Email?.Split('@')[0] ?? "Unknown";
             }
             
             return Ok(EntryDto);
