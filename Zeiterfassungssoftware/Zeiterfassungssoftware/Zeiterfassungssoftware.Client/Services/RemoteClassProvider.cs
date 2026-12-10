@@ -3,7 +3,7 @@ using System.Net.Http.Json;
 using System.Text;
 using System.Text.Json;
 using Zeiterfassungssoftware.SharedData.Classes;
-using Zeiterfassungssoftware.SharedData.ShouldTimes;
+using Zeiterfassungssoftware.SharedData.RequiredTimes;
 
 namespace Zeiterfassungssoftware.Client.Services
 {
@@ -19,7 +19,7 @@ namespace Zeiterfassungssoftware.Client.Services
         };
 
         public bool IsLoaded { get; set; }
-        public List<ClassDto> _classes { get; set; } = new();
+        private List<ClassDto> _classes { get; set; } = new();
         
         public RemoteClassProvider()
         {
