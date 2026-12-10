@@ -24,8 +24,11 @@
                         @if (isFavorite)
                         {
                             <span class="filled-star-icon"></span>
+                            <text>FAVORITES</text>
+                        } else
+                        {
+                            <text>OTHERS</text>
                         }
-                        @(isFavorite ? "FAVORITES" : "OTHERS")
                     </h3>
 
                     <ul class="activities-list">
