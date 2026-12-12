@@ -191,7 +191,14 @@ namespace Zeiterfassungssoftware.Services
             if (string.IsNullOrEmpty(UserId))
                 return Unauthorized();
 
-            Entry? Entry = await _context.Entries.Include(e => e.ShouldTime).FirstOrDefaultAsync(e => (e.Id == id) && ((e.UserId == UserId) || (User.IsInRole("Administrator"))));
+            IQueryable<Entry> Query = _context.Entries.Include(e => e.ShouldTime).Include(e => e.User).Where(e => e.Id == id);
+
+            if (!User.IsInRole("Administrator"))
+            {
+                Query = Query.Where(e => e.UserId == UserId);
+            }
+
+            Entry? Entry = await Query.FirstOrDefaultAsync();
 
             if (Entry is null)
                 return NotFound();
@@ -218,10 +225,15 @@ namespace Zeiterfassungssoftware.Services
 
             await _context.SaveChangesAsync();
 
-            string Username = User.IsInRole("Administrator") ? User.Identity.Name.Split("@")[0] : string.Empty;
+            var EntryDto = EntryMapper.ToDTO(Entry);
 
-            return Ok(EntryMapper.ToDTO(Entry));
+            if (User.IsInRole("Administrator"))
+            {
+                EntryDto.Username = Entry.User?.Email?.Split('@')[0] ?? "Unknown";
+            }
+            
+            return Ok(EntryDto);
         }
-
     }
+
 }
