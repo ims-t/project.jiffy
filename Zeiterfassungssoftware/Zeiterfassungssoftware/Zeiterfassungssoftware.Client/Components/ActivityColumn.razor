@@ -34,10 +34,10 @@
                     <ul class="activities-list">
                         @foreach (var entry in entries)
                         {
-                            var key = entry.Key;
-                            var isEditing = EditingKey == key;
+                            var id = entry.Id;
+                            var isEditing = EditingId == id;
 
-                            <li @key="key" class="activities-item @(SelectedKey == key ? "selected" : "")" @onclick="@(() => SelectedKey = key)">
+                            <li @key="id" class="activities-item @(SelectedId == id ? "selected" : "")" @onclick="@(() => SelectedId = id)">
                                 <button type="button" class="activities-button activities-star @(entry.Favorite ? "active" : "")" title="Favorite" @onclick="@(() => Favorize(entry))">
                                     @if (!entry.Favorite)
                                     {
@@ -61,7 +61,7 @@
                                 {
                                     <span class="activities-text" title="@entry.Value">@entry.Value</span>
 
-                                    <button type="button" class="activities-button" title="Edit" disabled="@(EditingKey is not null && !isEditing)" @onclick="@(() => Edit(entry))">
+                                    <button type="button" class="activities-button" title="Edit" disabled="@(EditingId is not null && !isEditing)" @onclick="@(() => Edit(entry))">
                                         <span class="pencil-icon"></span>
                                     </button>
 

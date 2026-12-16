@@ -11,10 +11,8 @@ namespace Zeiterfassungssoftware.Client.Components
         [Parameter]
         public bool UseTitles { get; set; }
 
-        private record Entry(string Key, string Value, bool Favorite, object Dto);
-
-        private string SelectedKey { get; set; } = string.Empty;
-        private string? EditingKey { get; set; }
+        private Guid? SelectedId { get; set; }
+        private Guid? EditingId { get; set; }
         private string EditingValue { get; set; } = string.Empty;
         private Timer? Timer { get; set; }
 
@@ -28,70 +26,65 @@ namespace Zeiterfassungssoftware.Client.Components
             InvokeAsync(StateHasChanged);
         }
 
-        private List<Entry> GetEntries()
+        private List<ActivityDto> GetEntries()
         {
-            IEnumerable<Entry> entries;
+            IEnumerable<ActivityDto> entries;
 
             if (UseTitles)
             {
-                entries = ActivitySource.GetTitles().Select(e => new Entry(e.Id.ToString(), e.Value, e.Favorite, e));
+                entries = ActivitySource.GetTitles();
             }
             else
             {
-                entries = ActivitySource.GetDescriptions().Select(e => new Entry(e.Id.ToString(), e.Value, e.Favorite, e));
+                entries = ActivitySource.GetDescriptions();
             }
 
             return entries.OrderByDescending(e => e.Favorite).ThenBy(e => e.Value, StringComparer.CurrentCultureIgnoreCase).ToList();
         }
 
-        private void Delete(Entry entry)
+        private void Delete(ActivityDto entry)
         {
-            if (entry.Dto is ActivityDescriptionDto Description)
+            if (entry is ActivityDescriptionDto description)
             {
-                ActivitySource.DeleteDescription(Description.Id);
+                ActivitySource.DeleteDescription(description.Id);
             }
-            else if (entry.Dto is ActivityTitleDto Title)
+            else if (entry is ActivityTitleDto title)
             {
-                ActivitySource.DeleteTitle(Title.Id);
+                ActivitySource.DeleteTitle(title.Id);
             }
         }
 
-        private void Edit(Entry entry)
+        private void Edit(ActivityDto entry)
         {
 
-            if (EditingKey is null)
+            if (EditingId is null)
             {
-                EditingKey = entry.Key;
+                EditingId = entry.Id;
                 EditingValue = entry.Value;
                 return;
             }
 
-            if (entry.Dto is ActivityTitleDto title)
-            {
-                title.Value = EditingValue;
-                ActivitySource.UpdateTitle(title.Id, title);
-            }
-            else if (entry.Dto is ActivityDescriptionDto description)
-            {
-                description.Value = EditingValue;
-                ActivitySource.UpdateDescription(description.Id, description);
-            }
-
-            EditingKey = null;
+            entry.Value = EditingValue;
+            Update(entry);
+            EditingId = null;
         }
 
 
-        private void Favorize(Entry entry)
+        private void Favorize(ActivityDto entry)
         {
-            if (entry.Dto is ActivityDescriptionDto Description)
+            entry.Favorite = !entry.Favorite;
+            Update(entry);
+        }
+
+        private void Update(ActivityDto entry)
+        {
+            if (entry is ActivityTitleDto title)
             {
-                Description.Favorite = !Description.Favorite;
-                ActivitySource.UpdateDescription(Description.Id, Description);
+                ActivitySource.UpdateTitle(title.Id, title);
             }
-            else if (entry.Dto is ActivityTitleDto Title)
+            else if (entry is ActivityDescriptionDto description)
             {
-                Title.Favorite = !Title.Favorite;
-                ActivitySource.UpdateTitle(Title.Id, Title);
+                ActivitySource.UpdateDescription(description.Id, description);
             }
         }
 
