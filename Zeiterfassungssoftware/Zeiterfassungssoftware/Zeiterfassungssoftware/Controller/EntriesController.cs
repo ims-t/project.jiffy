@@ -191,7 +191,10 @@ namespace Zeiterfassungssoftware.Services
             if (string.IsNullOrEmpty(UserId))
                 return Unauthorized();
 
-            IQueryable<Entry> Query = _context.Entries.Include(e => e.ShouldTime).Include(e => e.User).Where(e => e.Id == id);
+            IQueryable<Entry> Query = _context.Entries
+                                              .Include(e => e.ShouldTime)
+                                              .Include(e => e.User)
+                                              .Where(e => e.Id == id);
 
             if (!User.IsInRole("Administrator"))
             {
