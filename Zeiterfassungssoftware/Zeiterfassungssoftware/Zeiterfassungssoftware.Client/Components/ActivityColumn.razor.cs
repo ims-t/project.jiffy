@@ -44,14 +44,7 @@ namespace Zeiterfassungssoftware.Client.Components
 
         private void Delete(ActivityDto entry)
         {
-            if (entry is ActivityDescriptionDto description)
-            {
-                ActivitySource.DeleteDescription(description.Id);
-            }
-            else if (entry is ActivityTitleDto title)
-            {
-                ActivitySource.DeleteTitle(title.Id);
-            }
+            ActivitySource.Delete(entry);
         }
 
         private void Edit(ActivityDto entry)
@@ -65,7 +58,7 @@ namespace Zeiterfassungssoftware.Client.Components
             }
 
             entry.Value = EditingValue;
-            Update(entry);
+            ActivitySource.Update(entry);
             EditingId = null;
         }
 
@@ -73,25 +66,12 @@ namespace Zeiterfassungssoftware.Client.Components
         private void Favorize(ActivityDto entry)
         {
             entry.Favorite = !entry.Favorite;
-            Update(entry);
-        }
-
-        private void Update(ActivityDto entry)
-        {
-            if (entry is ActivityTitleDto title)
-            {
-                ActivitySource.UpdateTitle(title.Id, title);
-            }
-            else if (entry is ActivityDescriptionDto description)
-            {
-                ActivitySource.UpdateDescription(description.Id, description);
-            }
+            ActivitySource.Update(entry);
         }
 
         void IDisposable.Dispose()
         {
             Timer?.Dispose();
         }
-
     }
 }
