@@ -214,5 +214,25 @@ namespace Zeiterfassungssoftware.Client.Services
         {
             return _activityTitles;
         }
+
+        public Task Delete(ActivityDto activity)
+        {
+            if (activity is ActivityTitleDto)
+            {
+                return DeleteTitle(activity.Id);
+            }
+
+            return DeleteDescription(activity.Id);
+        }
+
+        public Task Update(ActivityDto activity)
+        {
+            if (activity is ActivityTitleDto title)
+            {
+                return UpdateTitle(title.Id, title);
+            }
+
+            return UpdateDescription(activity.Id, (ActivityDescriptionDto)activity);
+        }
     }
 }

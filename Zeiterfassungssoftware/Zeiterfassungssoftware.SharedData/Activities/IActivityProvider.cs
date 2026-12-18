@@ -4,7 +4,10 @@
 	{
 		public bool IsLoaded { get; }
 
-		public Task DeleteDescription(Guid id);
+        public Task Delete(ActivityDto activity);
+        public Task Update(ActivityDto activity);
+
+        public Task DeleteDescription(Guid id);
 		public Task<ActivityDescriptionDto> CreateDescription(ActivityDescriptionDto activityDescription);
         public Task<ActivityDescriptionDto> UpdateDescription(Guid id, ActivityDescriptionDto activityDescription);
 		public Task<ActivityDescriptionDto> GetDescriptionById(Guid id);
